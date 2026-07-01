@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Smart Data Redundancy System</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>🚀 Smart Data Redundancy System</h1>
+
+        <p>AI Powered Duplicate Detection Platform</p>
+
+        <br>
+
+        <div class="stats">
+
+            <div class="card">
+                <h2>{{ total_records }}</h2>
+                <h3>Total Records</h3>
+            </div>
+
+            <div class="card">
+                <h2>100%</h2>
+                <h3>Duplicate Detection</h3>
+            </div>
+
+        </div>
+
+        <br>
+
+        <!-- Add Record Form -->
+
+        <form method="POST">
+
+            <input
+                type="text"
+                name="name"
+                placeholder="Enter Full Name"
+                required>
+
+            <br><br>
+
+            <input
+                type="email"
+                name="email"
+                placeholder="Enter Email"
+                required>
+
+            <br><br>
+
+            <input
+                type="text"
+                name="phone"
+                placeholder="Enter Phone Number"
+                required>
+
+            <br><br>
+
+            <button type="submit">
+                Check & Save
+            </button>
+
+        </form>
+
+        <br>
+
+        <h3>
+            {{ message }}
+        </h3>
+
+        <br><br>
+
+        <h2>Saved Records</h2>
+
+        <!-- Search + Buttons -->
+
+        <div class="action-buttons">
+
+            <form method="GET">
+
+                <input
+                    type="text"
+                    name="search"
+                    placeholder="🔍 Search by Name, Email or Phone">
+
+                <button type="submit">
+                    Search
+                </button>
+
+            </form>
+
+            <a href="/">
+                <button type="button">
+                    📋 Show All Records
+                </button>
+            </a>
+
+            <button
+                type="button"
+                onclick="toggleTable()">
+
+                🗑️ Clear Table View
+
+            </button>
+
+        </div>
+
+        <br>
+
+        <!-- Records Table -->
+
+        <div id="recordsTable">
+
+            <table>
+
+                <tr>
+                    <th>ID</th>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Action</th>
+                </tr>
+
+                {% for row in records %}
+
+                <tr>
+                    <td>{{ row[0] }}</td>
+                    <td>{{ row[1] }}</td>
+                    <td>{{ row[2] }}</td>
+                    <td>{{ row[3] }}</td>
+
+                    <td>
+                        <button
+                            type="button"
+                            class="delete-btn"
+                            onclick="if(confirm('Delete this record?')) window.location='/delete/{{ row[0] }}'">
+
+                            🗑️ Delete
+
+                        </button>
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </table>
+
+        </div>
+
+    </div>
+
+    <script>
+
+        function toggleTable() {
+
+            var table =
+                document.getElementById(
+                    "recordsTable"
+                );
+
+            if (table.style.display === "none")
+            {
+                table.style.display = "block";
+            }
+            else
+            {
+                table.style.display = "none";
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
